@@ -29,8 +29,8 @@ public abstract class ServerWorldMixin extends Level {
 
     protected ServerWorldMixin(WritableLevelData properties, ResourceKey<Level> registryRef,
                                RegistryAccess registryManager, Holder<DimensionType> dimensionEntry,
-                               boolean isClient, boolean debugWorld, long seed, int maxChainedNeighborUpdates) {
-        super(properties, registryRef, registryManager, dimensionEntry, isClient, debugWorld, seed, maxChainedNeighborUpdates);
+                               boolean isClient, int maxChainedNeighborUpdates) {
+        super(properties, registryRef, registryManager, dimensionEntry, isClient, maxChainedNeighborUpdates);
     }
 
     @ModifyVariable(method = "tickThunder", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LightningBolt;setVisualOnly(Z)V", shift = At.Shift.AFTER))

@@ -8,7 +8,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,7 +41,7 @@ public abstract class EndermiteMixin extends MobEntityMixin {
             }
             int maxY = world.getMinY() + world.getLogicalHeight() - 1;
             for (BlockPos pos : BlockPos.randomInCube(this.random, 16, oldPos, 8)) {
-                int y = Mth.clamp(pos.getY(), world.getMinY(), maxY);
+                int y = Math.clamp(pos.getY(), world.getMinY(), maxY);
                 if (!target.randomTeleport(pos.getX() + 0.5, y, pos.getZ() + 0.5, true, BlockTags.CONSUMABLE_DOES_NOT_TELEPORT_TO)) {
                     continue;
                 }

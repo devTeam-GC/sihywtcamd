@@ -35,9 +35,12 @@ public class RangedWeaponItemMixin {
 
         FireworkExplosion explosion = new FireworkExplosion(
                 FireworkExplosion.Shape.SMALL_BALL,
-                IntList.of(DyeColor.BLACK.getFireworkColor(), DyeColor.GRAY.getFireworkColor(),
-                        DyeColor.LIGHT_GRAY.getFireworkColor(), DyeColor.CYAN.getFireworkColor(),
-                        DyeColor.WHITE.getFireworkColor()),
+                IntList.of(
+                        FireworkExplosion.DEFAULT_COLOR_TINTS.pick(DyeColor.BLACK),
+                        FireworkExplosion.DEFAULT_COLOR_TINTS.pick(DyeColor.GRAY),
+                        FireworkExplosion.DEFAULT_COLOR_TINTS.pick(DyeColor.LIGHT_GRAY),
+                        FireworkExplosion.DEFAULT_COLOR_TINTS.pick(DyeColor.CYAN),
+                        FireworkExplosion.DEFAULT_COLOR_TINTS.pick(DyeColor.WHITE)),
                 IntList.of(),
                 false,
                 false);

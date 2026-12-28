@@ -58,6 +58,6 @@ public abstract class SpawnHelperMixin {
         if (structure == null) {
             return false;
         }
-        return structureAccessor.getStructureAt(pos, structure).isValid();
+        return structureAccessor.getStructureAt(pos, structure) != null;
     }
 }
