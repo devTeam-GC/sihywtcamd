@@ -50,7 +50,7 @@ public abstract class WitherMixin extends Monster {
         return original;
     }
 
-    @ModifyArg(method = "customServerAiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;heal(F)V", ordinal = 0))
+    @ModifyArg(method = "customServerAiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/boss/wither/WitherBoss;healNaturally(F)V", ordinal = 0))
     private float scaleSpawnHeal(float amount) {
         if (!ModConfig.get().bosses.wither.increasedHealth) {
             return amount;
